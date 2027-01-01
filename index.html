@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neha weds Rahul — Wedding Invitation</title>
+  <meta name="description" content="The wedding celebration of Neha &amp; Rahul — 10 to 12 February 2027, Kino Cottage, JP Road, Mumbai." />
+
+  <!-- Editorial Indian Wedding Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#scene-events">Skip to events</a>
+
+  <!-- Ambient drifting petals & golden sparks canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Right-edge scene navigation dots (11 scenes) -->
+  <nav class="scene-nav" aria-label="Invitation scenes">
+    <button type="button" class="nav-dot is-active" data-target="scene-cover" aria-label="1. Cover" title="Cover"></button>
+    <button type="button" class="nav-dot" data-target="scene-palace" aria-label="2. Save the Date" title="Save the Date"></button>
+    <button type="button" class="nav-dot" data-target="scene-mandap" aria-label="3. Mandap" title="Under the Mandap"></button>
+    <button type="button" class="nav-dot" data-target="scene-invitation" aria-label="4. Invitation" title="Invitation Card"></button>
+    <button type="button" class="nav-dot" data-target="scene-celebrate" aria-label="5. Come Celebrate" title="Come Celebrate With Us"></button>
+    <button type="button" class="nav-dot" data-target="scene-events" aria-label="6. Events" title="Events Schedule"></button>
+    <button type="button" class="nav-dot" data-target="scene-couple" aria-label="7. The Two of Us" title="The Two of Us"></button>
+    <button type="button" class="nav-dot" data-target="scene-collage" aria-label="8. Photo Collage" title="Little Moments"></button>
+    <button type="button" class="nav-dot" data-target="scene-venue" aria-label="9. The Venue" title="The Venue &amp; Map"></button>
+    <button type="button" class="nav-dot" data-target="scene-countdown" aria-label="10. Countdown" title="Countdown"></button>
+    <button type="button" class="nav-dot" data-target="scene-finale" aria-label="11. Finale" title="Finale"></button>
+  </nav>
+
+  <!-- Auto-play Cinema Mode control matching reference pacing -->
+  <div class="cinema-controls" role="region" aria-label="Playback controls">
+    <button type="button" id="autoplay-btn" class="cinema-pill" aria-pressed="false" aria-label="Play automated story slideshow">
+      <span class="cinema-icon" aria-hidden="true">▶</span>
+      <span class="cinema-label">Play Story</span>
+    </button>
+    <span id="scene-counter" class="scene-counter" aria-live="polite">01 / 11</span>
+  </div>
+
+  <main id="scroller" class="scroller" tabindex="-1">
+
+    <!-- =================================================================
+         SCENE 1: COVER — Pink sunset sky + animated sandstone brackets
+         ================================================================= -->
+    <section id="scene-cover" class="scene scene--cover is-active" aria-labelledby="cover-title">
+      <div class="scene-bg ken-burns" style="background-image: url('assets/bg-sky.jpg');" aria-hidden="true"></div>
+      <div class="sky-vignette" aria-hidden="true"></div>
+
+      <!-- Carved sandstone scalloped arch brackets sliding in from edges -->
+      <svg class="sandstone-bracket sandstone-bracket--left" viewBox="0 0 280 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="sandstoneGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C88E65" />
+            <stop offset="50%" stop-color="#D9A882" />
+            <stop offset="100%" stop-color="#A66E49" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L265,0 L265,24 C230,24 220,56 185,56 C158,56 146,84 118,84 C92,84 78,116 52,116 C28,116 14,148 0,180 Z" fill="url(#sandstoneGradL)" stroke="#8B5A38" stroke-width="2" />
+        <path d="M0,16 L248,16" stroke="#F1D1B5" stroke-width="3" stroke-dasharray="6 5" opacity="0.8" />
+        <path d="M0,34 L228,34" stroke="#8B5A38" stroke-width="1.5" opacity="0.55" />
+        <circle cx="48" cy="64" r="20" fill="#B87D56" stroke="#8B5A38" stroke-width="1.5" />
+        <circle cx="48" cy="64" r="12" fill="#E3B48F" opacity="0.85" />
+        <circle cx="48" cy="64" r="5" fill="#8B5A38" />
+        <path d="M48,44 L51,54 L61,51 L54,59 L64,64 L54,69 L61,77 L51,74 L48,84 L45,74 L35,77 L42,69 L32,64 L42,59 L35,51 L45,54 Z" fill="#D59A70" opacity="0.7" />
+        <rect x="0" y="0" width="265" height="9" fill="#9E6743" />
+      </svg>
+
+      <svg class="sandstone-bracket sandstone-bracket--right" viewBox="0 0 280 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="sandstoneGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C88E65" />
+            <stop offset="50%" stop-color="#D9A882" />
+            <stop offset="100%" stop-color="#A66E49" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(280,0) scale(-1,1)">
+          <path d="M0,0 L265,0 L265,24 C230,24 220,56 185,56 C158,56 146,84 118,84 C92,84 78,116 52,116 C28,116 14,148 0,180 Z" fill="url(#sandstoneGradR)" stroke="#8B5A38" stroke-width="2" />
+          <path d="M0,16 L248,16" stroke="#F1D1B5" stroke-width="3" stroke-dasharray="6 5" opacity="0.8" />
+          <path d="M0,34 L228,34" stroke="#8B5A38" stroke-width="1.5" opacity="0.55" />
+          <circle cx="48" cy="64" r="20" fill="#B87D56" stroke="#8B5A38" stroke-width="1.5" />
+          <circle cx="48" cy="64" r="12" fill="#E3B48F" opacity="0.85" />
+          <circle cx="48" cy="64" r="5" fill="#8B5A38" />
+          <path d="M48,44 L51,54 L61,51 L54,59 L64,64 L54,69 L61,77 L51,74 L48,84 L45,74 L35,77 L42,69 L32,64 L42,59 L35,51 L45,54 Z" fill="#D59A70" opacity="0.7" />
+          <rect x="0" y="0" width="265" height="9" fill="#9E6743" />
+        </g>
+      </svg>
+
+      <div class="scene-content cover-stack reveal">
+        <p class="eyebrow eyebrow--gold stagger-1">The Wedding Celebration Of</p>
+        <p class="devanagari-whisper stagger-2" lang="sa">॥ शुभ विवाह ॥</p>
+        <h1 id="cover-title" class="couple-lockup stagger-3">
+          <span class="couple-name">Neha</span>
+          <span class="couple-weds">weds</span>
+          <span class="couple-name">Rahul</span>
+        </h1>
+        <div class="gold-flourish shimmer-gold stagger-4" aria-hidden="true">
+          <svg viewBox="0 0 220 24" width="220" height="24">
+            <line x1="0" y1="12" x2="78" y2="12" stroke="#B68B46" stroke-width="0.9" opacity="0.7" />
+            <path d="M88,12 C96,3 106,3 110,12 C114,21 124,21 132,12 C124,3 114,3 110,12 C106,21 96,21 88,12 Z" fill="none" stroke="#B68B46" stroke-width="1.2" />
+            <circle cx="110" cy="12" r="2.2" fill="#B68B46" />
+            <line x1="142" y1="12" x2="220" y2="12" stroke="#B68B46" stroke-width="0.9" opacity="0.7" />
+          </svg>
+        </div>
+        <button type="button" class="scroll-cue stagger-5" data-scroll-to="scene-palace" aria-label="Scroll to palace arch">
+          <span>Scroll to enter</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 2: PALACE ARCH — Rising domed palace + inward arch curtains
+         ================================================================= -->
+    <section id="scene-palace" class="scene scene--palace" aria-labelledby="palace-title">
+      <div class="scene-bg ken-burns" style="background-image: url('assets/bg-sky.jpg');" aria-hidden="true"></div>
+
+      <div class="palace-horizon palace-rise" aria-hidden="true">
+        <img src="assets/palace-skyline-day.jpg" alt="" class="palace-horizon__img" />
+      </div>
+
+      <svg class="palace-arch-frame arch-close-in" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="archStone" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#D7A178" />
+            <stop offset="55%" stop-color="#C4865C" />
+            <stop offset="100%" stop-color="#9B623E" />
+          </linearGradient>
+          <linearGradient id="balustradeStone" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F2D7C1" />
+            <stop offset="100%" stop-color="#CE9A75" />
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#4E2722" flood-opacity="0.18" />
+          </filter>
+        </defs>
+        <path d="M0,0 L430,0 L430,65 C355,65 320,120 265,120 C215,120 195,180 155,180 C125,180 112,240 112,300 L112,1080 L0,1080 Z" fill="url(#archStone)" filter="url(#softShadow)" />
+        <path d="M128,280 L128,1080 M155,220 L155,1080" stroke="#F4D7BD" stroke-width="2" opacity="0.45" />
+        <path d="M0,22 L412,22" stroke="#F4D7BD" stroke-width="4" stroke-dasharray="12 10" opacity="0.6" />
+        <g transform="translate(1920,0) scale(-1,1)">
+          <path d="M0,0 L430,0 L430,65 C355,65 320,120 265,120 C215,120 195,180 155,180 C125,180 112,240 112,300 L112,1080 L0,1080 Z" fill="url(#archStone)" filter="url(#softShadow)" />
+          <path d="M128,280 L128,1080 M155,220 L155,1080" stroke="#F4D7BD" stroke-width="2" opacity="0.45" />
+          <path d="M0,22 L412,22" stroke="#F4D7BD" stroke-width="4" stroke-dasharray="12 10" opacity="0.6" />
+        </g>
+        <rect x="0" y="968" width="1920" height="112" fill="url(#balustradeStone)" opacity="0.9" />
+        <rect x="0" y="962" width="1920" height="14" fill="#B97B53" opacity="0.7" />
+      </svg>
+
+      <svg class="bougainvillea bougainvillea--left sway-slow" viewBox="0 0 260 660" aria-hidden="true">
+        <path d="M18,0 C28,120 75,180 58,295 C42,410 92,485 45,620" fill="none" stroke="#3F6129" stroke-width="4" stroke-linecap="round" />
+        <path d="M40,40 C105,65 148,118 168,175" fill="none" stroke="#4D7035" stroke-width="3" stroke-linecap="round" />
+        <path d="M52,240 C118,265 135,315 128,370" fill="none" stroke="#4D7035" stroke-width="2.5" stroke-linecap="round" />
+        <g fill="#4D7035">
+          <ellipse cx="48" cy="48" rx="18" ry="9" transform="rotate(-25 48 48)" />
+          <ellipse cx="88" cy="76" rx="16" ry="8" transform="rotate(20 88 76)" />
+          <ellipse cx="122" cy="118" rx="15" ry="7" transform="rotate(35 122 118)" />
+          <ellipse cx="64" cy="185" rx="19" ry="9" transform="rotate(-18 64 185)" />
+          <ellipse cx="92" cy="268" rx="17" ry="8" transform="rotate(28 92 268)" />
+          <ellipse cx="52" cy="340" rx="18" ry="9" transform="rotate(-32 52 340)" />
+          <ellipse cx="82" cy="445" rx="16" ry="8" transform="rotate(22 82 445)" />
+          <ellipse cx="55" cy="545" rx="15" ry="7" transform="rotate(-20 55 545)" />
+        </g>
+        <g>
+          <circle cx="58" cy="34" r="14" fill="#C2186A" /><circle cx="72" cy="42" r="11" fill="#E84A93" /><circle cx="48" cy="52" r="10" fill="#9E1154" />
+          <circle cx="110" cy="84" r="15" fill="#D91E72" /><circle cx="126" cy="96" r="12" fill="#F062A2" /><circle cx="96" cy="100" r="10" fill="#B0125B" />
+          <circle cx="152" cy="148" r="14" fill="#C2186A" /><circle cx="166" cy="160" r="11" fill="#E84A93" /><circle cx="140" cy="166" r="9" fill="#9E1154" />
+          <circle cx="50" cy="158" r="16" fill="#D91E72" /><circle cx="68" cy="170" r="13" fill="#F062A2" /><circle cx="40" cy="182" r="11" fill="#B0125B" />
+          <circle cx="74" cy="242" r="15" fill="#C2186A" /><circle cx="92" cy="252" r="12" fill="#E84A93" /><circle cx="62" cy="264" r="11" fill="#D91E72" />
+          <circle cx="124" cy="312" r="14" fill="#E84A93" /><circle cx="136" cy="328" r="11" fill="#C2186A" /><circle cx="112" cy="332" r="10" fill="#9E1154" />
+          <circle cx="46" cy="368" r="16" fill="#D91E72" /><circle cx="64" cy="382" r="12" fill="#F062A2" /><circle cx="38" cy="392" r="11" fill="#B0125B" />
+          <circle cx="68" cy="488" r="14" fill="#C2186A" /><circle cx="84" cy="500" r="11" fill="#E84A93" /><circle cx="56" cy="512" r="10" fill="#9E1154" />
+          <circle cx="44" cy="585" r="12" fill="#D91E72" /><circle cx="58" cy="596" r="9" fill="#F062A2" />
+        </g>
+      </svg>
+
+      <svg class="bougainvillea bougainvillea--right sway-slow-alt" viewBox="0 0 260 660" aria-hidden="true">
+        <g transform="translate(260,0) scale(-1,1)">
+          <path d="M18,0 C28,120 75,180 58,295 C42,410 92,485 45,620" fill="none" stroke="#3F6129" stroke-width="4" stroke-linecap="round" />
+          <path d="M40,40 C105,65 148,118 168,175" fill="none" stroke="#4D7035" stroke-width="3" stroke-linecap="round" />
+          <path d="M52,240 C118,265 135,315 128,370" fill="none" stroke="#4D7035" stroke-width="2.5" stroke-linecap="round" />
+          <g fill="#4D7035">
+            <ellipse cx="48" cy="48" rx="18" ry="9" transform="rotate(-25 48 48)" />
+            <ellipse cx="88" cy="76" rx="16" ry="8" transform="rotate(20 88 76)" />
+            <ellipse cx="122" cy="118" rx="15" ry="7" transform="rotate(35 122 118)" />
+            <ellipse cx="64" cy="185" rx="19" ry="9" transform="rotate(-18 64 185)" />
+            <ellipse cx="92" cy="268" rx="17" ry="8" transform="rotate(28 92 268)" />
+            <ellipse cx="52" cy="340" rx="18" ry="9" transform="rotate(-32 52 340)" />
+            <ellipse cx="82" cy="445" rx="16" ry="8" transform="rotate(22 82 445)" />
+            <ellipse cx="55" cy="545" rx="15" ry="7" transform="rotate(-20 55 545)" />
+          </g>
+          <g>
+            <circle cx="58" cy="34" r="14" fill="#C2186A" /><circle cx="72" cy="42" r="11" fill="#E84A93" /><circle cx="48" cy="52" r="10" fill="#9E1154" />
+            <circle cx="110" cy="84" r="15" fill="#D91E72" /><circle cx="126" cy="96" r="12" fill="#F062A2" /><circle cx="96" cy="100" r="10" fill="#B0125B" />
+            <circle cx="152" cy="148" r="14" fill="#C2186A" /><circle cx="166" cy="160" r="11" fill="#E84A93" /><circle cx="140" cy="166" r="9" fill="#9E1154" />
+            <circle cx="50" cy="158" r="16" fill="#D91E72" /><circle cx="68" cy="170" r="13" fill="#F062A2" /><circle cx="40" cy="182" r="11" fill="#B0125B" />
+            <circle cx="74" cy="242" r="15" fill="#C2186A" /><circle cx="92" cy="252" r="12" fill="#E84A93" /><circle cx="62" cy="264" r="11" fill="#D91E72" />
+            <circle cx="124" cy="312" r="14" fill="#E84A93" /><circle cx="136" cy="328" r="11" fill="#C2186A" /><circle cx="112" cy="332" r="10" fill="#9E1154" />
+            <circle cx="46" cy="368" r="16" fill="#D91E72" /><circle cx="64" cy="382" r="12" fill="#F062A2" /><circle cx="38" cy="392" r="11" fill="#B0125B" />
+            <circle cx="68" cy="488" r="14" fill="#C2186A" /><circle cx="84" cy="500" r="11" fill="#E84A93" /><circle cx="56" cy="512" r="10" fill="#9E1154" />
+            <circle cx="44" cy="585" r="12" fill="#D91E72" /><circle cx="58" cy="596" r="9" fill="#F062A2" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="terrace-urns urns-rise" aria-hidden="true">
+        <img src="assets/evt-wedding.png" alt="" class="terrace-urn-bloom" />
+        <img src="assets/evt-haldi.png" alt="" class="terrace-urn-bloom terrace-urn-bloom--center" />
+        <img src="assets/evt-wedding.png" alt="" class="terrace-urn-bloom" />
+      </div>
+
+      <div class="scene-content cover-stack cover-stack--palace reveal">
+        <p class="eyebrow eyebrow--gold stagger-1">Save The Date</p>
+        <h2 id="palace-title" class="couple-lockup couple-lockup--palace stagger-2">
+          <span class="couple-name">11 February</span>
+          <span class="couple-weds">2027</span>
+          <span class="couple-name">8:12 PM</span>
+        </h2>
+        <p class="palace-meta stagger-3">Thursday · Baraat 12:00 PM · Pheras 8:12 PM · Kino Cottage, JP Road, Mumbai</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 3: COUPLE UNDER FLOWERED MANDAP — Zoom push-in + petals
+         ================================================================= -->
+    <section id="scene-mandap" class="scene scene--mandap" aria-label="Couple exchanging garlands under the flowered mandap">
+      <div class="scene-bg ken-burns ken-burns--mandap" style="background-image: url('assets/mandap-couple.jpg');" aria-hidden="true"></div>
+      <div class="mandap-top-fade" aria-hidden="true"></div>
+
+      <div class="scene-content mandap-overlay reveal">
+        <p class="eyebrow eyebrow--gold stagger-1">With Floral Vows &amp; Sacred Blessings</p>
+        <p class="mandap-whisper stagger-2">and every step leads us home</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 5: INVITATION CARD — Vertical glide + Ganesha gold shimmer
+         ================================================================= -->
+    <section id="scene-invitation" class="scene scene--invitation" aria-labelledby="invite-title">
+      <div class="parchment-bg" aria-hidden="true"></div>
+
+      <article class="invite-card invite-glide reveal">
+        <img src="assets/rose-border.png" alt="" class="invite-card__border" aria-hidden="true" />
+        <div class="invite-card__inner">
+          <img src="assets/ganesha-emblem.png" alt="Gold Lord Ganesha emblem" class="ganesha-emblem ganesha-glow stagger-1" />
+
+          <p class="sanskrit-heading stagger-2" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+          <p class="sanskrit-shloka stagger-2" lang="sa">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+          </p>
+          <p class="invite-italic stagger-3">With the divine blessings of Lord Ganesha</p>
+
+          <div class="invite-divider stagger-3" aria-hidden="true"></div>
+
+          <p class="invite-body stagger-3">Together with their families</p>
+          <p class="invite-parents stagger-3">Mr. &amp; Mrs. Rajesh Sharma &nbsp;&amp;&nbsp; Mr. &amp; Mrs. Vikram Malhotra</p>
+          <p class="invite-body invite-body--tight stagger-4">cordially invite you to grace the wedding celebration of</p>
+
+          <h2 id="invite-title" class="invite-names stagger-4">
+            <span class="invite-person">Neha</span>
+            <span class="invite-weds">weds</span>
+            <span class="invite-person">Rahul</span>
+          </h2>
+
+          <p class="invite-date stagger-5">on Thursday, 11 February 2027 · Pheras at 8:12 PM</p>
+          <p class="invite-venue stagger-5">at Kino Cottage, JP Road, Mumbai</p>
+          <p class="invite-closing stagger-5">Your presence will make our celebration complete.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================
+         SCENE 5: "COME CELEBRATE WITH US" — Parting mango canopy + parrots
+         ================================================================= -->
+    <section id="scene-celebrate" class="scene scene--celebrate" aria-labelledby="celebrate-title">
+      <div class="peach-bg" aria-hidden="true"></div>
+      <div class="mango-canopy canopy-bloom sway-slow" aria-hidden="true">
+        <img src="assets/mango-parrots.jpg" alt="" class="mango-canopy__img" />
+      </div>
+      <div class="mango-fade-bottom" aria-hidden="true"></div>
+
+      <div class="scene-content celebrate-stack reveal">
+        <p class="eyebrow eyebrow--gold stagger-1">Mumbai · 10–12 February 2027</p>
+        <h2 id="celebrate-title" class="section-heading stagger-2">
+          Come Celebrate <em>With Us</em>
+        </h2>
+        <p class="section-lead stagger-3">We’d love to have you beside us for every ritual, song, and celebration.</p>
+        <div class="quick-events stagger-4" role="navigation" aria-label="Jump to celebration dates">
+          <button type="button" class="mini-pill" data-scroll-to="scene-events">10 Feb · Ring Ceremony</button>
+          <button type="button" class="mini-pill" data-scroll-to="scene-events">10 Feb · Haldi &amp; Sangeet</button>
+          <button type="button" class="mini-pill" data-scroll-to="scene-events">11 Feb · Wedding</button>
+          <button type="button" class="mini-pill" data-scroll-to="scene-events">12 Feb · Reception</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 8: EVENTS — Redesigned spacious timeline matching video
+         ================================================================= -->
+    <section id="scene-events" class="scene scene--events" aria-labelledby="events-title">
+      <div class="events-shell-ref">
+        <header class="events-header-ref reveal">
+          <h2 id="events-title" class="sr-only">Wedding Celebrations Schedule</h2>
+          <p class="events-intro-ref">Five moments, one story. We’d love to have you with us for each of them.</p>
+        </header>
+
+        <div class="timeline-ref">
+          <!-- Continuous gently curving vertical red-bud thread drawing on scroll -->
+          <svg class="timeline-vine-ref" viewBox="0 0 80 1200" preserveAspectRatio="none" aria-hidden="true">
+            <path id="vine-path" class="vine-draw" d="M40,0 C64,120 18,240 40,360 C62,480 18,600 40,720 C62,840 18,960 40,1080 C48,1135 40,1170 40,1200" fill="none" stroke="#C58563" stroke-width="1.6" stroke-linecap="round" />
+            <g class="vine-buds">
+              <circle cx="46" cy="52" r="5" fill="#C93458" />
+              <circle cx="49" cy="118" r="3.8" fill="#E89D2C" />
+              <circle cx="33" cy="196" r="5.2" fill="#C93458" />
+              <circle cx="30" cy="272" r="3.8" fill="#F29E9E" />
+              <circle cx="44" cy="358" r="5.2" fill="#C93458" />
+              <circle cx="49" cy="436" r="3.8" fill="#E89D2C" />
+              <circle cx="34" cy="518" r="5.2" fill="#C93458" />
+              <circle cx="31" cy="596" r="3.8" fill="#F29E9E" />
+              <circle cx="44" cy="680" r="5.2" fill="#C93458" />
+              <circle cx="49" cy="762" r="3.8" fill="#E89D2C" />
+              <circle cx="33" cy="846" r="5.2" fill="#C93458" />
+              <circle cx="31" cy="928" r="3.8" fill="#F29E9E" />
+              <circle cx="45" cy="1012" r="5.2" fill="#C93458" />
+              <circle cx="44" cy="1096" r="3.8" fill="#E89D2C" />
+              <circle cx="40" cy="1162" r="4.5" fill="#C93458" />
+            </g>
+          </svg>
+
+          <!-- 1. Ring Ceremony -->
+          <div class="timeline-row-ref observe-row">
+            <article class="event-card-ref row-left">
+              <h3>Ring Ceremony</h3>
+              <dl>
+                <div><dt>Date</dt><dd>Wednesday, 10 Feb 2027</dd></div>
+                <div><dt>Time</dt><dd>7:00 PM</dd></div>
+                <div><dt>Venue</dt><dd>Kino Cottage, JP Road, Mumbai</dd></div>
+              </dl>
+            </article>
+            <div class="event-art-ref row-right">
+              <img src="assets/evt-ring.png" alt="Velvet ring box with two gold rings and pink rose" class="event-art-ref__img" />
+            </div>
+          </div>
+
+          <!-- 2. Haldi & Mehendi -->
+          <div class="timeline-row-ref timeline-row-ref--reverse observe-row">
+            <div class="event-art-ref row-left">
+              <img src="assets/evt-haldi.png" alt="Brass bowl of haldi paste with marigolds, roses, and mehendi cone" class="event-art-ref__img" />
+            </div>
+            <article class="event-card-ref row-right">
+              <h3>Haldi &amp; Mehendi</h3>
+              <dl>
+                <div><dt>Date</dt><dd>Wednesday, 10 Feb 2027</dd></div>
+                <div><dt>Time</dt><dd>8:00 PM</dd></div>
+                <div><dt>Venue</dt><dd>Kino Cottage, JP Road, Mumbai</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <!-- 3. Sangeet -->
+          <div class="timeline-row-ref observe-row">
+            <article class="event-card-ref row-left">
+              <h3>Sangeet</h3>
+              <dl>
+                <div><dt>Date</dt><dd>Wednesday, 10 Feb 2027</dd></div>
+                <div><dt>Time</dt><dd>9:00 PM</dd></div>
+                <div><dt>Venue</dt><dd>Kino Cottage, JP Road, Mumbai</dd></div>
+              </dl>
+            </article>
+            <div class="event-art-ref row-right">
+              <img src="assets/evt-sangeet.png" alt="Dholak drum draped in marigold garlands with ghungroo bells" class="event-art-ref__img" />
+            </div>
+          </div>
+
+          <!-- 4. Wedding -->
+          <div class="timeline-row-ref timeline-row-ref--reverse observe-row">
+            <div class="event-art-ref row-left">
+              <img src="assets/evt-wedding.png" alt="Sacred brass havan kund fire altar with kalash and floral ring" class="event-art-ref__img" />
+            </div>
+            <article class="event-card-ref row-right">
+              <h3>Wedding</h3>
+              <dl>
+                <div><dt>Date</dt><dd>Thursday, 11 Feb 2027</dd></div>
+                <div><dt>Time</dt><dd>Baraat 12:00 PM · Pheras 8:12 PM</dd></div>
+                <div><dt>Venue</dt><dd>Kino Cottage, JP Road, Mumbai</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <!-- 5. Reception -->
+          <div class="timeline-row-ref observe-row">
+            <article class="event-card-ref row-left">
+              <h3>Reception</h3>
+              <dl>
+                <div><dt>Date</dt><dd>Friday, 12 Feb 2027</dd></div>
+                <div><dt>Time</dt><dd>8:00 PM onwards</dd></div>
+                <div><dt>Venue</dt><dd>Kino Cottage, JP Road, Mumbai</dd></div>
+              </dl>
+            </article>
+            <div class="event-art-ref row-right">
+              <img src="assets/evt-reception.png" alt="Glowing crystal chandelier above pink rose centerpiece and brass candles" class="event-art-ref__img" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 9: "THE TWO OF US" — Blooming wreaths & portrait reveal
+         ================================================================= -->
+    <section id="scene-couple" class="scene scene--couple" aria-labelledby="couple-section-title">
+      <div class="peach-bg" aria-hidden="true"></div>
+
+      <div class="scene-content couple-shell reveal">
+        <h2 id="couple-section-title" class="section-heading stagger-1">
+          The Two <em>of Us</em>
+        </h2>
+
+        <div class="wreath-pair">
+          <figure class="wreath-card wreath-bloom-left">
+            <div class="wreath-frame">
+              <svg class="floral-wreath-svg sway-wreath" viewBox="0 0 320 320" aria-hidden="true">
+                <circle cx="160" cy="160" r="132" fill="none" stroke="#4D7035" stroke-width="18" opacity="0.85" />
+                <g class="wreath-blooms" data-wreath="neha"></g>
+              </svg>
+              <div class="wreath-photo">
+                <img src="assets/portrait-neha.jpg" alt="Portrait of bride Neha in maroon embroidered lehenga" />
+              </div>
+            </div>
+            <figcaption>
+              <h3 class="person-name">Neha</h3>
+              <p class="eyebrow eyebrow--gold eyebrow--xs">The Bride</p>
+              <p class="person-bio">A dreamer from Jaipur who never says no to masala chai or a classic melody.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="wreath-card wreath-bloom-right">
+            <div class="wreath-frame">
+              <svg class="floral-wreath-svg sway-wreath-alt" viewBox="0 0 320 320" aria-hidden="true">
+                <circle cx="160" cy="160" r="132" fill="none" stroke="#4D7035" stroke-width="18" opacity="0.85" />
+                <g class="wreath-blooms" data-wreath="rahul"></g>
+              </svg>
+              <div class="wreath-photo">
+                <img src="assets/portrait-rahul.jpg" alt="Portrait of groom Rahul in ivory sherwani and maroon turban" />
+              </div>
+            </div>
+            <figcaption>
+              <h3 class="person-name">Rahul</h3>
+              <p class="eyebrow eyebrow--gold eyebrow--xs">The Groom</p>
+              <p class="person-bio">An architect from Delhi who sketches on every napkin and makes the best Sunday parathas.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <blockquote class="couple-note stagger-4">
+          <p>“Our families have always been at the heart of our story. Now we can’t wait to celebrate with the people who made us who we are. Come for the rituals, stay for the dancing.”</p>
+          <footer>Neha &amp; Rahul</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 10: PHOTO COLLAGE — Exact tight Polaroid cluster (Frame 22)
+         ================================================================= -->
+    <section id="scene-collage" class="scene scene--collage" aria-labelledby="collage-title">
+      <div class="scene-content collage-shell-ref">
+        <h2 id="collage-title" class="collage-heading-ref reveal">
+          Little moments, <em>big love</em>
+        </h2>
+
+        <div class="polaroid-cluster-ref" role="list" aria-label="Wedding photo memories">
+          <!-- Top-left -->
+          <button type="button" class="pol pol-tl" role="listitem" data-full="assets/pol-mandap-top.jpg" data-caption="Under the floral mandap arch" aria-label="View photo: Under the floral mandap arch">
+            <img src="assets/pol-mandap-top.jpg" alt="Floral Rajasthani sandstone mandap arch" />
+          </button>
+
+          <!-- Bottom-left -->
+          <button type="button" class="pol pol-bl" role="listitem" data-full="assets/pol-urn.jpg" data-caption="Marigolds &amp; blush roses by the terrace" aria-label="View photo: Marigolds and blush roses by the terrace">
+            <img src="assets/pol-urn.jpg" alt="Sandstone urn overflowing with marigolds and roses" />
+          </button>
+
+          <!-- Inner-left -->
+          <button type="button" class="pol pol-ml" role="listitem" data-full="assets/pol-garden.jpg" data-caption="Misty morning gardens in Udaipur" aria-label="View photo: Misty morning gardens in Udaipur">
+            <img src="assets/pol-garden.jpg" alt="Misty domed palace gardens with bougainvillea" />
+          </button>
+
+          <!-- Center Hero -->
+          <button type="button" class="pol pol-hero" role="listitem" data-full="assets/pol-couple.jpg" data-caption="Neha &amp; Rahul exchanging garlands" aria-label="View photo: Neha and Rahul exchanging garlands">
+            <img src="assets/pol-couple.jpg" alt="Neha and Rahul exchanging floral garlands under the mandap" />
+          </button>
+
+          <!-- Top-right -->
+          <button type="button" class="pol pol-tr" role="listitem" data-full="assets/pol-skyline.jpg" data-caption="Starlit skies over the lake palace" aria-label="View photo: Starlit skies over the lake palace">
+            <img src="assets/pol-skyline.jpg" alt="Fireworks sparkling over the domed palace skyline" />
+          </button>
+
+          <!-- Bottom-right -->
+          <button type="button" class="pol pol-br" role="listitem" data-full="assets/pol-carriage.jpg" data-caption="A royal procession into forever" aria-label="View photo: A royal procession into forever">
+            <img src="assets/pol-carriage.jpg" alt="Gilded royal horse-drawn wedding carriage under fireworks" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 11: THE VENUE — Google Map Direction Card (NEW)
+         Matches uploaded reference image styled to Neha & Rahul's design
+         ================================================================= -->
+    <section id="scene-venue" class="scene scene--venue" aria-labelledby="venue-title">
+      <div class="venue-bg" aria-hidden="true"></div>
+
+      <!-- Subtle bottom-left botanical motif echoing reference image -->
+      <svg class="venue-corner-flourish" viewBox="0 0 180 180" aria-hidden="true">
+        <g fill="none" stroke="#8C6329" stroke-width="1.4" opacity="0.45">
+          <path d="M12,176 C24,132 52,102 98,92" />
+          <path d="M8,150 C34,134 62,124 88,128" />
+        </g>
+        <g fill="#7D1F3D" opacity="0.42">
+          <circle cx="96" cy="92" r="5" />
+          <circle cx="88" cy="128" r="4" />
+          <circle cx="54" cy="112" r="3.5" fill="#B68B46" />
+          <circle cx="32" cy="138" r="3.5" fill="#B68B46" />
+        </g>
+      </svg>
+
+      <div class="scene-content venue-shell">
+        <header class="venue-header reveal">
+          <p class="venue-script stagger-1">Where hearts unite</p>
+          <h2 id="venue-title" class="venue-title stagger-2">The Venue</h2>
+          <div class="venue-rule stagger-3" aria-hidden="true">
+            <span></span><i></i><span></span>
+          </div>
+        </header>
+
+        <article class="venue-card reveal">
+          <div class="venue-info">
+            <h3 class="venue-name stagger-1">Kino Cottage</h3>
+
+            <ul class="venue-details">
+              <li class="stagger-2">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" />
+                    <circle cx="12" cy="10" r="2.6" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="venue-label">Address</span>
+                  <span class="venue-value">JP Road, Mumbai</span>
+                </div>
+              </li>
+
+              <li class="stagger-3">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <line x1="16" y1="3" x2="16" y2="7" />
+                    <line x1="8" y1="3" x2="8" y2="7" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="venue-label">Date</span>
+                  <span class="venue-value">Thursday, 11 February 2027</span>
+                </div>
+              </li>
+
+              <li class="stagger-4">
+                <span class="venue-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="venue-label">Time</span>
+                  <span class="venue-value">Baraat 12:00 PM &nbsp;·&nbsp; Pheras 8:12 PM</span>
+                </div>
+              </li>
+            </ul>
+
+            <a
+              class="gold-directions-btn stagger-5"
+              href="https://maps.app.goo.gl/ney1oBfWQXaB5etL7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+
+          <div class="venue-map-wrap stagger-3" id="venue-map-wrap">
+            <!-- Styled parchment map matching uploaded reference image (works online & offline) -->
+            <svg class="map-fallback-svg" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="520" height="390" fill="#F2EADF" />
+              <!-- City blocks -->
+              <g fill="#E6DDD0">
+                <rect x="26" y="20" width="90" height="92" rx="6" />
+                <rect x="136" y="16" width="98" height="84" rx="6" />
+                <rect x="256" y="22" width="112" height="76" rx="6" />
+                <rect x="392" y="20" width="106" height="96" rx="6" />
+                <rect x="24" y="138" width="94" height="114" rx="6" />
+                <rect x="148" y="136" width="84" height="96" rx="6" />
+                <rect x="266" y="144" width="98" height="90" rx="6" />
+                <rect x="386" y="140" width="112" height="108" rx="6" />
+                <rect x="28" y="276" width="126" height="94" rx="6" />
+                <rect x="180" y="272" width="114" height="98" rx="6" />
+                <rect x="318" y="280" width="178" height="92" rx="6" />
+              </g>
+              <!-- Soft sage gardens & gentle Lake Pichola water -->
+              <g fill="#D7E2CF" opacity="0.85">
+                <rect x="40" y="288" width="82" height="64" rx="6" />
+                <rect x="404" y="34" width="76" height="58" rx="6" />
+              </g>
+              <path d="M128,175 C165,160 198,192 232,190 C252,188 265,212 246,232 C222,254 166,248 134,225 C118,214 114,186 128,175 Z" fill="#D5E3E8" opacity="0.72" />
+              <!-- Arterial roads -->
+              <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+                <path d="M-20,264 Q225,166 540,94" stroke-width="15" />
+                <path d="M124,-10 L144,400" stroke-width="10" />
+                <path d="M244,-10 L264,400" stroke-width="9" />
+                <path d="M372,-10 L392,400" stroke-width="8" />
+                <path d="M-10,122 L530,132" stroke-width="8" />
+                <path d="M-10,270 L530,274" stroke-width="7" />
+              </g>
+              <path d="M-20,264 Q225,166 540,94" fill="none" stroke="#D1BA8E" stroke-width="2.2" stroke-dasharray="10 8" />
+              <!-- Compass rose -->
+              <g transform="translate(46,342)" stroke="#A79476" stroke-width="1.2" fill="none">
+                <circle cx="0" cy="0" r="14" />
+                <path d="M0,-10 L3,-2 L10,0 L3,2 L0,10 L-3,2 L-10,0 L-3,-2 Z" fill="#A79476" opacity="0.6" />
+              </g>
+            </svg>
+
+            <!-- Optional on-demand live Google Maps iframe mount target -->
+            <div id="live-map-slot" class="live-map-slot" hidden></div>
+
+            <!-- Center crimson pin badge -->
+            <div class="map-pin-badge" id="map-pin-badge" aria-hidden="true">
+              <svg viewBox="0 0 36 46" width="38" height="48">
+                <path d="M18,2 C9.2,2 2,9.1 2,17.8 C2,29.5 18,44 18,44 C18,44 34,29.5 34,17.8 C34,9.1 26.8,2 18,2 Z" fill="#A52430" stroke="#FFF9F2" stroke-width="2.2" />
+                <circle cx="18" cy="17.5" r="5.5" fill="#FFF9F2" />
+              </svg>
+            </div>
+
+            <button type="button" id="toggle-live-map" class="map-toggle-pill" aria-pressed="false">
+              Interactive Map
+            </button>
+
+            <a
+              class="map-open-pill"
+              href="https://maps.app.goo.gl/ney1oBfWQXaB5etL7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps &rsaquo;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 10: COUNTDOWN — Night Plum, Fireworks & Hanging Lanterns
+         ================================================================= -->
+    <section id="scene-countdown" class="scene scene--countdown" aria-labelledby="countdown-title">
+      <div class="night-sky-bg ken-burns" style="background-image: url('assets/finale-night.jpg');" aria-hidden="true"></div>
+      <div class="night-plum-overlay" aria-hidden="true"></div>
+      <canvas class="fireworks-canvas" id="countdown-fireworks" aria-hidden="true"></canvas>
+
+      <div class="lantern-cluster lantern-cluster--left sway-lantern" aria-hidden="true">
+        <svg viewBox="0 0 120 260" width="100" height="216">
+          <line x1="36" y1="0" x2="36" y2="112" stroke="#D9B26B" stroke-width="1.6" />
+          <line x1="88" y1="0" x2="88" y2="162" stroke="#D9B26B" stroke-width="1.6" />
+          <g transform="translate(18,112)">
+            <path d="M18,0 L28,16 L34,26 L28,58 L18,68 L8,58 L2,26 L8,16 Z" fill="#F2B84B" opacity="0.9" stroke="#C58B32" stroke-width="1.5" />
+            <ellipse cx="18" cy="36" rx="8" ry="15" fill="#FFF3C4" opacity="0.92" />
+          </g>
+          <g transform="translate(66,162)">
+            <path d="M22,0 L36,22 L42,34 L34,76 L22,88 L10,76 L2,34 L8,22 Z" fill="#E8A234" opacity="0.92" stroke="#C58B32" stroke-width="1.8" />
+            <ellipse cx="22" cy="46" rx="11" ry="20" fill="#FFF6D6" opacity="0.95" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="lantern-cluster lantern-cluster--right sway-lantern-alt" aria-hidden="true">
+        <svg viewBox="0 0 120 260" width="100" height="216">
+          <line x1="32" y1="0" x2="32" y2="168" stroke="#D9B26B" stroke-width="1.6" />
+          <line x1="84" y1="0" x2="84" y2="116" stroke="#D9B26B" stroke-width="1.6" />
+          <g transform="translate(10,168)">
+            <path d="M22,0 L36,22 L42,34 L34,76 L22,88 L10,76 L2,34 L8,22 Z" fill="#E8A234" opacity="0.92" stroke="#C58B32" stroke-width="1.8" />
+            <ellipse cx="22" cy="46" rx="11" ry="20" fill="#FFF6D6" opacity="0.95" />
+          </g>
+          <g transform="translate(66,116)">
+            <path d="M18,0 L28,16 L34,26 L28,58 L18,68 L8,58 L2,26 L8,16 Z" fill="#F2B84B" opacity="0.9" stroke="#C58B32" stroke-width="1.5" />
+            <ellipse cx="18" cy="36" rx="8" ry="15" fill="#FFF3C4" opacity="0.92" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene-content countdown-stack reveal">
+        <div class="countdown-grid" role="timer" aria-live="off" aria-label="Time remaining until the wedding">
+          <div class="count-box">
+            <span id="cd-days" class="count-num">00</span>
+            <span class="count-label">Days</span>
+          </div>
+          <span class="count-sep" aria-hidden="true">·</span>
+          <div class="count-box">
+            <span id="cd-hours" class="count-num">00</span>
+            <span class="count-label">Hours</span>
+          </div>
+          <span class="count-sep" aria-hidden="true">·</span>
+          <div class="count-box">
+            <span id="cd-minutes" class="count-num">00</span>
+            <span class="count-label">Minutes</span>
+          </div>
+          <span class="count-sep" aria-hidden="true">·</span>
+          <div class="count-box">
+            <span id="cd-seconds" class="count-num">00</span>
+            <span class="count-label">Seconds</span>
+          </div>
+        </div>
+
+        <h2 id="countdown-title" class="countdown-headline stagger-2">See You at the Celebration</h2>
+        <p class="countdown-date stagger-3">Thursday, 11 February 2027</p>
+        <p class="countdown-venue stagger-4">Kino Cottage, JP Road, Mumbai</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCENE 14: FINALE — Horse-drawn carriage, fireworks & palace
+         ================================================================= -->
+    <section id="scene-finale" class="scene scene--finale" aria-labelledby="finale-title">
+      <div class="scene-bg ken-burns ken-burns--finale" style="background-image: url('assets/finale-night.jpg');" aria-hidden="true"></div>
+      <div class="finale-vignette" aria-hidden="true"></div>
+      <canvas class="fireworks-canvas" id="finale-fireworks" aria-hidden="true"></canvas>
+
+      <div class="scene-content finale-top reveal">
+        <p class="eyebrow eyebrow--champagne stagger-1">Happily Ever After Begins</p>
+      </div>
+
+      <footer class="scene-content finale-bottom reveal">
+        <h2 id="finale-title" class="finale-names stagger-2">
+          Neha <em>&amp;</em> Rahul
+        </h2>
+        <p class="finale-meta stagger-3">11 · 02 · 2027 &nbsp;·&nbsp; Kino Cottage, JP Road, Mumbai</p>
+        <p class="finale-blessing stagger-4" lang="sa">॥ सदा सौभाग्यवती भव ॥</p>
+        <button type="button" class="replay-btn stagger-5" data-scroll-to="scene-cover">
+          ↑ Back to Beginning
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Accessible Polaroid Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo preview">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
